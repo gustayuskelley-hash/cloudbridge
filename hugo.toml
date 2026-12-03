@@ -1,0 +1,3 @@
+baseURL = 'https://gustayuskelley-hash.github.io/cloudbridge/'
+locale = 'en-us'
+title = 'My New Hugo Project'
