@@ -3,7 +3,7 @@
 **Live Demo:** [https://d3bzss5mlfw46i.cloudfront.net/]
 **Repository:** [https://github.com/gustayuskelley-hash/cloudbridge](https://github.com/gustayuskelley-hash/cloudbridge)  
 
-**Enter any Student Name and Password** 
+**Enter any Student Name and Password to log into the Live Demo.** 
 
 ## Overview
 The Skills-to-Career Hub is a web application built as part of a five-person team project for CloudBridge. It helps AWS re/Start students map skills gained from cloud training, hands-on labs, and prior work experience to relevant entry-level cloud career opportunities.
