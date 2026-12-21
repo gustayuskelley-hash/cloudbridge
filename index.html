@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudBridge | Sign In</title>
+  <style>
+    :root {
+      --sidebar-bg: #0b192c;
+      --sidebar-surface: #13253e;
+      --sidebar-active: #16324f;
+      --sidebar-text: #94a3b8;
+      --sidebar-text-bright: #f8fafc;
+      --sidebar-border: rgba(148, 163, 184, 0.14);
+
+      --bg-page: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --brand-primary: #0284c7;
+      --brand-primary-hover: #0369a1;
+      --brand-sky: #38bdf8;
+      --brand-tint: #e0f2fe;
+
+      --emerald: #059669;
+      --emerald-bright: #10b981;
+      --emerald-bg: #d1fae5;
+      --emerald-text: #065f46;
+
+      --info-border: #1e3a5f;
+      --border-subtle: #cbd5e1;
+      --border-light: #e2e8f0;
+      --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    .auth-shell {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* Left Brand Panel (Matches Dashboard Sidebar) */
+    .brand-panel {
+      width: 44%;
+      max-width: 520px;
+      background: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      padding: 2.5rem 2.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--sidebar-border);
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--sidebar-text-bright);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-tagline {
+      font-size: 0.78rem;
+      color: var(--sidebar-text);
+      margin: 0.2rem 0 0;
+    }
+
+    .brand-hero {
+      margin: 2rem 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--sidebar-active);
+      border: 1px solid var(--info-border);
+      color: var(--brand-sky);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+    }
+
+    .hero-heading {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--sidebar-text-bright);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.85rem;
+    }
+
+    .hero-copy {
+      font-size: 0.88rem;
+      color: var(--sidebar-text);
+      margin: 0 0 1.35rem;
+      line-height: 1.6;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      background: var(--sidebar-surface);
+      border: 1px solid var(--sidebar-border);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+    }
+
+    .feature-check {
+      color: var(--emerald-bright);
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-top: 0.05rem;
+      flex-shrink: 0;
+    }
+
+    .feature-title {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--sidebar-text-bright);
+      margin: 0;
+    }
+
+    .feature-desc {
+      font-size: 0.74rem;
+      color: var(--sidebar-text);
+      margin: 0.12rem 0 0;
+    }
+
+    .brand-footer {
+      border-top: 1px solid var(--sidebar-border);
+      padding-top: 1rem;
+      font-size: 0.72rem;
+      color: #64748b;
+      line-height: 1.45;
+    }
+
+    /* Right Sign-In Area */
+    .login-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .login-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .login-title {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .login-subtitle {
+      margin: 0.25rem 0 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .toggle-pw-btn {
+      position: absolute;
+      right: 0.6rem;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.2rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    .toggle-pw-btn:hover {
+      color: var(--text-primary);
+      background: #f1f5f9;
+    }
+
+    .form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0.2rem 0 1.25rem;
+      font-size: 0.78rem;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input {
+      accent-color: var(--brand-primary);
+    }
+
+    .text-link {
+      color: var(--brand-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .text-link:hover {
+      color: var(--brand-primary-hover);
+      text-decoration: underline;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--brand-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 0.65rem 1rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-submit:hover {
+      background: var(--brand-primary-hover);
+    }
+
+    .status-banner {
+      margin-top: 0.9rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      display: none;
+    }
+
+    .status-banner.error {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+
+    .status-banner.success {
+      display: block;
+      background: var(--emerald-bg);
+      border: 1px solid #a7f3d0;
+      color: var(--emerald-text);
+    }
+
+    @media (max-width: 900px) {
+      .auth-shell {
+        flex-direction: column;
+      }
+      .brand-panel {
+        width: 100%;
+        max-width: none;
+        padding: 1.75rem 1.5rem;
+      }
+      .brand-hero {
+        margin: 1.25rem 0;
+      }
+      .hero-heading {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-shell">
+    <!-- Left Dark Navy Brand Panel -->
+    <aside class="brand-panel">
+      <div>
+        <div class="brand-header">
+          <svg class="brand-logo" viewBox="0 0 64 64" role="img" aria-label="CloudBridge Logo" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#0284c7" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="#13253e" stroke="#1e3a5f" stroke-width="2" />
+            <path d="M20 38h24a8 8 0 0 0 1.2-15.9A11 11 0 0 0 24.4 18a8.5 8.5 0 0 0-4.4 16.2V38z" fill="url(#cbGrad)" />
+            <path d="M12 45h40M16 45c4-6 28-6 32 0M22 41v4M32 39.5v5.5M42 41v4" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round" fill="none" />
+          </svg>
+          <div>
+            <p class="brand-title">CloudBridge</p>
+            <p class="brand-tagline">Your Skills. Your Career. Your Next Opportunity.</p>
+          </div>
+        </div>
+
+        <div class="brand-hero">
+          <div class="hero-badge">
+            <span class="hero-dot"></span>
+            <span>Workspace Overview</span>
+          </div>
+          <h1 class="hero-heading">Bridge your cloud labs to career readiness.</h1>
+          <p class="hero-copy">
+            Explore the sections included in your CloudBridge workspace after signing in:
+          </p>
+
+          <ul class="feature-list">
+            <li class="feature-item">
+              <span class="feature-check">▦</span>
+              <div>
+                <p class="feature-title">Dashboard</p>
+                <p class="feature-desc">View your career overview, readiness score, top job matches, and recent activity.</p>
+              </div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-check">🪪</span>
+              <div>
+                <p class="feature-title">Skills-to-Career Hub</p>
+                <p class="feature-desc">Track practiced AWS labs, foundations, and transferable skills with DynamoDB sync.</p>
+              </div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-check">📄</span>
+              <div>
+                <p class="feature-title">Resume &amp; Matching</p>
+                <p class="feature-desc">Compare your documented accomplishments against target cloud and IT role requirements.</p>
+              </div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-check">🔍</span>
+              <div>
+                <p class="feature-title">Job Discovery</p>
+                <p class="feature-desc">Browse entry-level cloud, support, and systems roles scored by skill overlap.</p>
+              </div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-check">☑</span>
+              <div>
+                <p class="feature-title">Application Tracker</p>
+                <p class="feature-desc">Monitor saved, applied, and follow-up statuses in one pipeline.</p>
+              </div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-check">⚡</span>
+              <div>
+                <p class="feature-title">Automation Center</p>
+                <p class="feature-desc">Manage recruiter outreach workflows, notifications, and serverless task helpers.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="brand-footer">
+        Independent student project for the Per Scholas AWS re/Start program. Self-reported skill entries are for personal career planning and are not an official certification or transcript.
+      </div>
+    </aside>
+
+    <!-- Right Sign-In Form Area -->
+    <main class="login-area">
+      <div class="login-card">
+        <div class="login-header">
+          <h2 class="login-title">Sign in to CloudBridge</h2>
+          <p class="login-subtitle">Enter your student credentials to access your Dashboard</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="usernameInput">Student Name</label>
+            <div class="input-wrap">
+              <input
+                type="text"
+                id="usernameInput"
+                name="username"
+                class="form-input"
+                placeholder="e.g., Firstname Lastname"
+                autocomplete="username"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label" for="passwordInput">Password</label>
+            </div>
+            <div class="input-wrap">
+              <input
+                type="password"
+                id="passwordInput"
+                name="password"
+                class="form-input"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="toggle-pw-btn" id="togglePwBtn" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" />
+              <span>Remember my name</span>
+            </label>
+            <a href="#help" class="text-link" id="helpLink">Need help signing in?</a>
+          </div>
+
+          <button type="submit" class="btn-submit">Sign In</button>
+
+          <div class="status-banner" id="loginStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const usernameInput = document.getElementById("usernameInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const rememberMe = document.getElementById("rememberMe");
+    const togglePwBtn = document.getElementById("togglePwBtn");
+    const loginStatus = document.getElementById("loginStatus");
+    const helpLink = document.getElementById("helpLink");
+
+    // Pre-fill saved student name if "Remember my name" was checked previously
+    const savedUser = localStorage.getItem("cloudbridge_saved_username");
+    if (savedUser) {
+      usernameInput.value = savedUser;
+      rememberMe.checked = true;
+    }
+
+    // Show / Hide password toggle
+    togglePwBtn.addEventListener("click", () => {
+      const isPassword = passwordInput.type === "password";
+      passwordInput.type = isPassword ? "text" : "password";
+      togglePwBtn.textContent = isPassword ? "Hide" : "Show";
+      togglePwBtn.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+    });
+
+    // Helper message for password/account assistance
+    helpLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      loginStatus.className = "status-banner success";
+      loginStatus.textContent = "Tip: Use your student name (e.g., Firstname Lastname) so your profile syncs with your DynamoDB skill records.";
+    });
+
+    // Handle sign-in submission
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!username) {
+        loginStatus.className = "status-banner error";
+        loginStatus.textContent = "Please enter your student name.";
+        usernameInput.focus();
+        return;
+      }
+
+      if (!password) {
+        loginStatus.className = "status-banner error";
+        loginStatus.textContent = "Please enter your password.";
+        passwordInput.focus();
+        return;
+      }
+
+      if (rememberMe.checked) {
+        localStorage.setItem("cloudbridge_saved_username", username);
+      } else {
+        localStorage.removeItem("cloudbridge_saved_username");
+      }
+
+      // Store active session user so dashboard.html and hub.html can read it
+      sessionStorage.setItem("cloudbridge_active_user", username);
+
+      loginStatus.className = "status-banner success";
+      loginStatus.textContent = `Welcome, ${username}! Redirecting to Dashboard...`;
+
+      setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 650);
+    });
+  </script>
+</body>
+</html>
