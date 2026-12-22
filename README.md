@@ -1,6 +1,7 @@
 # CloudBridge — Skills-to-Career Hub
 
 **Live Demo:** [https://d3bzss5mlfw46i.cloudfront.net/] 
+
 **Repository:** [https://github.com/gustayuskelley-hash/cloudbridge]
 
 > **Note:** Sign in on the Live Demo using Amazon Cognito authentication to access the Dashboard and Skills-to-Career Hub workspace. Use any Student Name and Password combination to sign in.
