@@ -1,4 +1,4 @@
-# CloudBridge — Skills-to-Career Hub
+# CloudBridge Full-Stack Web App
 
 **Live Demo:** [https://d3bzss5mlfw46i.cloudfront.net/] 
 
@@ -10,7 +10,7 @@
 
 ## Overview
 
-The **Skills-to-Career Hub** is a full-stack serverless web application built as part of a five-person team project for **CloudBridge**. It helps AWS re/Start students map skills gained from cloud training, hands-on labs, and prior work experience to relevant entry-level cloud career opportunities.
+The **CloudBridge Full-Stack Web App** is a full-stack serverless web application built as part of a five-person team project for **CloudBridge**. It helps AWS re/Start students map skills gained from cloud training, hands-on labs, and prior work experience to relevant entry-level cloud career opportunities.
 
 Many early-career learners struggle to translate lab practice and transferable work experience into clear role alignment. This hub provides a structured web interface backed by lightweight serverless AWS services to capture and present skill-to-role connections cleanly.
 
